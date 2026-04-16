@@ -72,20 +72,20 @@ services:
       retries: 10
 
   # ─── Infrastructure: Kafka UI ──────────────────
-  # kafka-ui:
-  #   image: provectuslabs/kafka-ui:latest
-  #   container_name: movie-booking-kafka-ui
-  #   ports:
-  #     - '8099:8080'
-  #   depends_on:
-  #     kafka:
-  #       condition: service_healthy
-  #   environment:
-  #     KAFKA_CLUSTERS_0_NAME: 'movie-booking'
-  #     KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: 'kafka:9092'
-  #     DYNAMIC_CONFIG_ENABLED: 'true'
-  #   networks:
-  #     - app-network
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: movie-booking-kafka-ui
+    ports:
+      - '8099:8080'
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_CLUSTERS_0_NAME: 'movie-booking'
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: 'kafka:9092'
+      DYNAMIC_CONFIG_ENABLED: 'true'
+    networks:
+      - app-network
 
   # ─── Infrastructure: Debezium CDC ──────────────
   debezium:
@@ -117,148 +117,148 @@ services:
       - app-network
 
   # ─── Application: Booking Service ──────────────
-  # booking-service:
-  #   build:
-  #     context: .
-  #     dockerfile: services/booking-service/Dockerfile
-  #   container_name: movie-booking-booking-service
-  #   ports:
-  #     - '5001:5001'
-  #   env_file:
-  #     - .env
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
-  #     kafka:
-  #       condition: service_healthy
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  booking-service:
+    build:
+      context: .
+      dockerfile: services/booking-service/Dockerfile
+    container_name: movie-booking-booking-service
+    ports:
+      - '5001:5001'
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: Seat Service ─────────────────
-  # seat-service:
-  #   build:
-  #     context: .
-  #     dockerfile: services/seat-service/Dockerfile
-  #   container_name: movie-booking-seat-service
-  #   ports:
-  #     - '5002:5002'
-  #   env_file:
-  #     - .env
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
-  #     kafka:
-  #       condition: service_healthy
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  # ─── Application: Seat Service ─────────────────
+  seat-service:
+    build:
+      context: .
+      dockerfile: services/seat-service/Dockerfile
+    container_name: movie-booking-seat-service
+    ports:
+      - '5002:5002'
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: Movie Service ────────────────
-  # movie-service:
-  #   build:
-  #     context: .
-  #     dockerfile: services/movie-service/Dockerfile
-  #   container_name: movie-booking-movie-service
-  #   ports:
-  #     - '5003:5003'
-  #   env_file:
-  #     - .env
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  # ─── Application: Movie Service ────────────────
+  movie-service:
+    build:
+      context: .
+      dockerfile: services/movie-service/Dockerfile
+    container_name: movie-booking-movie-service
+    ports:
+      - '5003:5003'
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: Payment Service ──────────────
-  # payment-service:
-  #   build:
-  #     context: .
-  #     dockerfile: services/payment-service/Dockerfile
-  #   container_name: movie-booking-payment-service
-  #   ports:
-  #     - '5004:5004'
-  #   env_file:
-  #     - .env
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
-  #     kafka:
-  #       condition: service_healthy
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  # ─── Application: Payment Service ──────────────
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/payment-service/Dockerfile
+    container_name: movie-booking-payment-service
+    ports:
+      - '5004:5004'
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: Auth Service ─────────────────
-  # auth-service:
-  #   build:
-  #     context: .
-  #     dockerfile: services/auth-service/Dockerfile
-  #   container_name: movie-booking-auth-service
-  #   ports:
-  #     - '5005:5005'
-  #   env_file:
-  #     - .env
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  # ─── Application: Auth Service ─────────────────
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    container_name: movie-booking-auth-service
+    ports:
+      - '5005:5005'
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: AI Recommender Service ────────
-  # ai-recommender-service:
-  #   build:
-  #     context: .
-  #     dockerfile: services/ai-recommender-service/Dockerfile
-  #   container_name: movie-booking-ai-recommender-service
-  #   ports:
-  #     - '5006:5006'
-  #   env_file:
-  #     - .env
-  #   environment:
-  #     - MOVIE_SERVICE_URL=http://movie-service:5003
-  #     - BOOKING_SERVICE_URL=http://booking-service:5001
-  #   depends_on:
-  #     mysql:
-  #       condition: service_healthy
-  #     kafka:
-  #       condition: service_healthy
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  # ─── Application: AI Recommender Service ────────
+  ai-recommender-service:
+    build:
+      context: .
+      dockerfile: services/ai-recommender-service/Dockerfile
+    container_name: movie-booking-ai-recommender-service
+    ports:
+      - '5006:5006'
+    env_file:
+      - .env
+    environment:
+      - MOVIE_SERVICE_URL=http://movie-service:5003
+      - BOOKING_SERVICE_URL=http://booking-service:5001
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: API Gateway ──────────────────
-  # gateway:
-  #   build:
-  #     context: .
-  #     dockerfile: gateway/Dockerfile
-  #   container_name: movie-booking-gateway
-  #   ports:
-  #     - '8080:8080'
-  #   env_file:
-  #     - .env
-  #   depends_on:
-  #     - booking-service
-  #     - movie-service
-  #     - payment-service
-  #     - auth-service
-  #     - ai-recommender-service
-  #   networks:
-  #     - app-network
-  #   restart: on-failure
+  # ─── Application: API Gateway ──────────────────
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: movie-booking-gateway
+    ports:
+      - '8080:8080'
+    env_file:
+      - .env
+    depends_on:
+      - booking-service
+      - movie-service
+      - payment-service
+      - auth-service
+      - ai-recommender-service
+    networks:
+      - app-network
+    restart: on-failure
 
-  # # ─── Application: Frontend ─────────────────────
-  # frontend:
-  #   build: ./frontend
-  #   container_name: movie-booking-frontend
-  #   ports:
-  #     - '3000:3000'
-  #   depends_on:
-  #     - gateway
-  #   networks:
-  #     - app-network
+  # ─── Application: Frontend ─────────────────────
+  frontend:
+    build: ./frontend
+    container_name: movie-booking-frontend
+    ports:
+      - '3000:3000'
+    depends_on:
+      - gateway
+    networks:
+      - app-network
 
 networks:
   app-network:
